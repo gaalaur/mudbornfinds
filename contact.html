@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mudborn Finds | Contact</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #1A2D1E;
+            --brown: #591C0E;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: 0 !important;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: white;
+            color: #333;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--green);
+            color: white;
+            min-height: 65px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+.logo,
+.logo:link,
+.logo:visited {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+        nav {
+            display: flex;
+            gap: 38px;
+        }
+
+        nav a,
+        nav a:link,
+        nav a:visited {
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #C9A78A;
+            text-decoration: none;
+        }
+
+        /* CONTACT HEADING */
+
+        .section-heading {
+            text-align: center;
+            padding: 45px 5% 25px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading p:first-child {
+            color: var(--brown);
+            letter-spacing: 2px;
+            font-weight: 700;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: var(--green);
+            margin-bottom: 12px;
+        }
+
+        .section-heading p:last-child {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* CONTACT CONTENT */
+
+        .contact-container {
+            max-width: 750px;
+            margin: 0 auto 70px;
+            padding: 0 5%;
+            text-align: center;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: var(--green);
+            margin-bottom: 15px;
+        }
+
+        .contact-info > p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .contact-detail {
+            margin-bottom: 25px;
+        }
+
+        .contact-detail h3 {
+            font-size: 13px;
+            color: var(--brown);
+            margin-bottom: 7px;
+        }
+
+        .contact-detail p,
+        .contact-detail a {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.7;
+            text-decoration: none;
+        }
+
+        .contact-detail a:hover {
+            color: var(--brown);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--green);
+            color: white;
+            padding: 35px 5% 18px;
+            margin-top: 25px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 25px;
+            padding-bottom: 25px;
+        }
+
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 12px;
+            font-size: 17px;
+            color: white;
+        }
+
+        footer p,
+        footer a {
+            display: block;
+            font-size: 11px;
+            color: #D6DDD4;
+            margin-bottom: 9px;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #ffffff40;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #D6DDD4;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+                padding: 18px 5%;
+            }
+
+            nav {
+                gap: 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .section-heading {
+                padding: 35px 5% 20px;
+            }
+
+            .section-heading h1 {
+                font-size: 32px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+<header>
+    <a href="index.html" class="logo">
+        <img src="photo/M.png" alt="Mudborn Finds Logo">
+        <span>Mudborn Finds</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="available.html">Available</a>
+        <a href="sold.html">Sold Items</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+    <!-- CONTACT HEADING -->
+
+    <section class="section-heading">
+        <p>WE'D LOVE TO HEAR FROM YOU</p>
+        <h1>Contact Us</h1>
+        <p>Have questions or interested in a product? Get in touch with us.</p>
+    </section>
+
+    <!-- CONTACT CONTENT -->
+
+    <section class="contact-container">
+
+        <div class="contact-info">
+
+            <h2>Get in Touch</h2>
+
+            <p>
+                We're here to help! Whether you have questions about
+                available items, want to make an inquiry, or need
+                assistance with your purchase, feel free to contact us.
+            </p>
+
+            <div class="contact-detail">
+                <h3>Facebook</h3>
+                <a href="https://www.facebook.com/profile.php?id=61588909264685" target="_blank">
+                    Mudborn Finds
+                </a>
+            </div>
+
+            <div class="contact-detail">
+                <h3>Instagram</h3>
+                <a href="https://www.instagram.com/mudbornfinds?utm_source=ig_web_button_share_sheet&jplx=YTMxMzNhZDZmYw%3D%3D" target="_blank">
+                    @mudbornfinds
+                </a>
+            </div>
+
+            <div class="contact-detail">
+                <h3>TikTok</h3>
+                <a href="https://www.tiktok.com/@mudbornfinds?is_from_webapp=1&sender_device=pc" target="_blank">
+                    @mudbornfinds
+                </a>
+            </div>
+
+            <div class="contact-detail">
+                <h3>Meet-ups and Delivery</h3>
+                <p>
+                    Flexible meet-up arrangements and delivery options
+                    are available. Message us to discuss the schedule.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <h3>Mudborn Finds</h3>
+                <p>Best Prices Guaranteed</p>
+                <p>Fast and Safe</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div>
+                <h3>Shop</h3>
+                <a href="available.html">Available</a>
+                <a href="sold.html">Sold Items</a>
+            </div>
+
+            <div>
+                <h3>Follow Us</h3>
+                <a href="https://www.facebook.com/profile.php?id=61588909264685">Facebook</a>
+                <a href="https://www.instagram.com/mudbornfinds?utm_source=ig_web_button_share_sheet&jplx=YTMxMzNhZDZmYw%3D%3D">Instagram</a>
+                <a href="https://www.tiktok.com/@mudbornfinds?is_from_webapp=1&sender_device=pc">TikTok</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 Mudborn Finds. All rights reserved.</span>
+            <span>Trusted Deals. Authentic Style.</span>
+        </div>
+
+    </footer>
+
+</body>
+</html>

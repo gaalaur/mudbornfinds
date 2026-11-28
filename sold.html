@@ -1,0 +1,677 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mudborn Finds | Sold Items</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #1A2D1E;
+            --brown: #591C0E;
+            --white: #FFFFFF;
+            --gray: #666666;
+            --light-gray: #F5F5F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: 0 !important;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--white);
+            color: var(--green);
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--green);
+            color: white;
+            min-height: 65px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+.logo,
+.logo:link,
+.logo:visited {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+        nav {
+            display: flex;
+            gap: 38px;
+        }
+
+        nav a,
+        nav a:link,
+        nav a:visited {
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #C9A78A;
+            text-decoration: none;
+        }
+
+        /* PAGE HEADING */
+
+        .section-heading {
+            text-align: center;
+            width: 100%;
+            padding: 45px 5% 25px;
+            margin: 0 auto 40px;
+        }
+
+        .section-heading p:first-child {
+            color: var(--brown);
+            letter-spacing: 2px;
+            font-weight: 700;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--green);
+            margin: 0 0 12px;
+        }
+
+        .section-heading p:last-child {
+            font-size: 13px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* SOLD ITEMS */
+
+        .container {
+            width: 100%;
+            padding: 0 5% 70px;
+        }
+
+        .sold-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px 18px;
+        }
+
+        .product {
+            border: 1px solid #eeeeee;
+            background: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .product:hover {
+            border-color: #999999;
+        }
+
+        .product-image {
+            height: 220px;
+            background: var(--light-gray);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .sold-label {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--brown);
+            color: white;
+            padding: 7px 12px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .product-info {
+            padding: 17px;
+        }
+
+        .product-info h3 {
+            font-size: 15px;
+            margin-bottom: 7px;
+            color: var(--green);
+        }
+
+        .product-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--brown);
+            margin-bottom: 9px;
+        }
+
+        .product-condition {
+            font-size: 11px;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .proof-button {
+            display: block;
+            width: 100%;
+            padding: 11px;
+            background: var(--green);
+            color: white;
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        .proof-button:hover {
+            background: var(--brown);
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 750px;
+            padding: 30px;
+            position: relative;
+            margin: auto;
+        }
+
+        .close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--green);
+        }
+
+        .modal-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .modal-content .price {
+            color: var(--brown);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .modal-product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background: var(--light-gray);
+            margin-bottom: 20px;
+        }
+
+        .proof-heading {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 20px 0 12px;
+        }
+
+        .proof-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .proof-gallery img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: var(--light-gray);
+            border: 1px solid #eeeeee;
+        }
+
+        .proof-note {
+            font-size: 11px;
+            color: var(--gray);
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--green);
+            color: white;
+            padding: 35px 5% 18px;
+            margin-top: 25px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 25px;
+            padding-bottom: 25px;
+        }
+
+        footer h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 12px;
+            font-size: 17px;
+            color: white;
+        }
+
+        footer p,
+        footer a {
+            display: block;
+            font-size: 11px;
+            color: #D6DDD4;
+            margin-bottom: 9px;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #ffffff40;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #D6DDD4;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .sold-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+                padding: 18px 5%;
+            }
+
+            nav {
+                gap: 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .section-heading {
+                padding: 35px 5% 20px;
+            }
+
+            .section-heading h1 {
+                font-size: 32px;
+            }
+
+            .sold-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px 10px;
+            }
+
+            .product-image {
+                height: 150px;
+            }
+
+            .product-info {
+                padding: 12px;
+            }
+
+            .product-info h3 {
+                font-size: 12px;
+            }
+
+            .product-price {
+                font-size: 13px;
+            }
+
+            .modal-content {
+                padding: 25px 18px;
+            }
+
+            .proof-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">
+        <img src="photo/M.png" alt="Mudborn Finds Logo">
+        <span>Mudborn Finds</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="available.html">Available</a>
+        <a href="sold.html">Sold Items</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+    <!-- PAGE HEADING -->
+
+    <div class="section-heading">
+        <p>OUR COMPLETED TRANSACTIONS</p>
+        <h1>Sold Items</h1>
+        <p>Previously sold gadgets with proof of transactions.</p>
+    </div>
+
+    <!-- SOLD PRODUCTS -->
+
+    <main class="container">
+        <div class="sold-grid" id="soldGrid"></div>
+    </main>
+
+    <!-- PRODUCT AND PROOF MODAL -->
+
+    <div class="modal" id="proofModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+
+            <h2 id="modalName"></h2>
+            <p class="price" id="modalPrice"></p>
+
+            <img id="modalProductImage" class="modal-product-image" src="" alt="Sold gadget">
+
+            <h3 class="proof-heading">Proof of Sale</h3>
+
+            <div class="proof-gallery" id="proofGallery"></div>
+
+            <p class="proof-note">
+                Transaction evidence is displayed for transparency.
+                Personal information and private customer details is
+                concealed.
+            </p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <h3>Mudborn Finds</h3>
+                <p>Best Prices Guaranteed</p>
+                <p>Fast and Safe</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div>
+                <h3>Shop</h3>
+                <a href="available.html">Available</a>
+                <a href="sold.html">Sold Items</a>
+            </div>
+
+            <div>
+                <h3>Follow Us</h3>
+                <a href="https://www.facebook.com/profile.php?id=61588909264685">Facebook</a>
+                <a href="https://www.instagram.com/mudbornfinds?utm_source=ig_web_button_share_sheet&jplx=YTMxMzNhZDZmYw%3D%3D">Instagram</a>
+                <a href="https://www.tiktok.com/@mudbornfinds?is_from_webapp=1&sender_device=pc">TikTok</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 Mudborn Finds. All rights reserved.</span>
+            <span>Trusted Deals. Authentic Style.</span>
+        </div>
+
+    </footer>
+
+
+<script>
+    // Replace these sample image filenames with your actual photos.
+    const soldProducts = [
+        {
+            name: "iPhone 11",
+            image: "photo/1ip11.jpg",
+            proofs: [
+                "photo/11proof1.jpg",
+            ]
+        },
+        {
+            name: "iPhone 11",
+            image: "photo/2ip11.jpg",
+            proofs: [
+                "photo/11proof2.jpg",
+            ]
+        },
+        {
+            name: "iPhone 11",
+            image: "photo/3ip11.jpg",
+            proofs: [
+                "photo/11proof3.jpg",
+            ]
+        },
+        {
+            name: "iPhone 12",
+            image: "photo/1ip12.jpg",
+            proofs: [
+                "photo/12proof1.jpg"
+            ]
+        },
+        {
+            name: "iPhone 13",
+            image: "photo/1ip13.jpg",
+            proofs: [
+                "photo/13proof1.jpg",
+
+            ]
+        },
+                {
+            name: "iPhone 13",
+            image: "photo/2ip13.jpg",
+            proofs: [
+                "photo/13proof2.jpg",
+            ]
+        },
+                {
+            name: "iPhone 13",
+            image: "photo/3ip13.jpg",
+            proofs: [
+                "photo/13proof3.jpg",
+            ]
+        },
+        {
+            name: "iPhone 14 Pro",
+            image: "photo/1ip14pro.jpg",
+            proofs: [
+               
+            ]
+        },
+        {
+            name: "iPhone 14 Pro Max",
+            image: "photo/1ip14pm.jpg",
+            proofs: [
+                "photo/14proof1.jpg",
+            ]
+        },
+                {
+            name: "iPhone 14 Pro Max",
+            image: "photo/2ip14pm.jpg",
+            proofs: [
+                "photo/14proof2.jpg",
+            ]
+        },
+        {
+            name: "iPhone 15",
+            image: "photo/1ip15.jpg",
+            proofs: [
+                "photo/15proof1.jpg",
+            ]
+        },
+                {
+            name: "iPhone 15 Pro",
+            image: "photo/1ip15pro.jpg",
+            proofs: [
+                "photo/15proof2.jpg",
+            ]
+        },
+                {
+            name: "iPhone 16",
+            image: "photo/1ip16.jpg",
+            proofs: [
+                "photo/16proof1.jpg",
+            ]
+        },
+                {
+            name: "iPhone 16 Pro",
+            image: "photo/1ip16pro.jpg",
+            proofs: [
+
+            ]
+        },
+                {
+            name: "iPhone 17",
+            image: "photo/1ip17pm.jpg",
+            proofs: [
+                "photo/17proof1.jpg",
+            ]
+        },
+    ];
+
+    const soldGrid = document.getElementById("soldGrid");
+
+    soldProducts.forEach((product, index) => {
+        soldGrid.innerHTML += `
+            <div class="product" onclick="viewProof(${index})">
+                <div class="product-image">
+                    <img src="${product.image}" alt="${product.name}">
+                    <span class="sold-label">SOLD</span>
+                </div>
+
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+                    ${product.price ? `<p class="product-price">${product.price}</p>` : ""}
+                    ${product.condition ? `<p class="product-condition">${product.condition}</p>` : ""}
+
+                    <button class="proof-button"
+                        onclick="event.stopPropagation(); viewProof(${index})">
+                        VIEW PROOF OF SALE
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+
+    function viewProof(index) {
+        const product = soldProducts[index];
+
+        document.getElementById("modalName").textContent = product.name;
+        document.getElementById("modalPrice").textContent = product.price || "";
+        document.getElementById("modalProductImage").src = product.image;
+
+        const gallery = document.getElementById("proofGallery");
+        gallery.innerHTML = "";
+
+        product.proofs.forEach((proof, i) => {
+            gallery.innerHTML += `
+                <img src="${proof}" alt="Proof of sale ${i + 1}">
+            `;
+        });
+
+        document.getElementById("proofModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("proofModal").style.display = "none";
+    }
+
+    document.getElementById("proofModal").addEventListener("click", function(event) {
+        if (event.target === this) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            closeModal();
+        }
+    });
+</script>
+
+
+</body>
+</html>
